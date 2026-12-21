@@ -1,112 +1,157 @@
 <!DOCTYPE html>
 <!--
-  ============================================================================
-  SHUBH SHUKLA — personal site
-  Files needed in the same folder:  index.html  +  shubh.jpg
-
-  No placeholders. Everything below is real data.
-
-  AFTER 4 SEP 2026: the Nidec entry is marked "Incoming" and written in
-  neutral tense. Once done, drop the tag and rewrite in past tense.
-  ============================================================================
+  SHUBH SHUKLA — personal research site
+  Files: index.html + shubh.jpg (same folder). Static, no build step.
+  Content mirrors the CV (December 2026).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shubh Shukla — Reflexive Grip Control</title>
-<meta name="description" content="Robotics undergraduate at Kyoto University of Advanced Science. Reflexive grip control, slip detection, sensorless force estimation for low-cost robotic hands.">
-<meta name="theme-color" content="#0F1418">
+<title>Shubh Shukla — Tactile Sensing, Reflexive Grasping &amp; Haptics</title>
+<meta name="description" content="Shubh Shukla — B.Eng. candidate at Kyoto University of Advanced Science and undergraduate researcher at the NISAR Laboratory. Low-cost tactile sensing, slip detection, reflexive grasp control and wearable haptic interfaces.">
+<meta name="author" content="Shubh Shukla">
+<meta name="theme-color" content="#0E1317">
+<link rel="canonical" href="https://shubhshukla192007-lang.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Shubh Shukla — Tactile Sensing, Reflexive Grasping &amp; Haptics">
+<meta property="og:description" content="Hardware-first researcher in haptics and dexterous manipulation. NISAR Laboratory, Kyoto University of Advanced Science.">
+<meta property="og:url" content="https://shubhshukla192007-lang.github.io/">
+<meta property="og:image" content="https://shubhshukla192007-lang.github.io/shubh.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1317'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%239DC6B4'%3ESS%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className='js';</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Shubh Shukla",
+  "url":"https://shubhshukla192007-lang.github.io/",
+  "image":"https://shubhshukla192007-lang.github.io/shubh.jpg",
+  "jobTitle":"Undergraduate Researcher",
+  "affiliation":{"@type":"Organization","name":"Kyoto University of Advanced Science"},
+  "knowsAbout":["Tactile sensing","Slip detection","Reflexive grasp control","Haptics","Dexterous manipulation"],
+  "sameAs":["https://github.com/shubhshukla192007-lang","https://www.linkedin.com/in/shubh-shukla-317bb934a"]
+}
+</script>
 
 <style>
 :root{
-  --bg:#0F1418; --surface:#161C22; --surface-2:#1B222A;
-  --line:#252E37; --line-soft:#1C242B;
-  --text:#EAE7E0; --text-2:#8E9AA6;
-  --accent:#9DC6B4; --accent-dim:#4A6B5E; --alert:#CE8272;
-  --maxw:1060px;
+  --bg:#0E1317; --surface:#151B21; --surface-2:#1A2129;
+  --line:#26303A; --line-soft:#1C242C;
+  --text:#ECE9E2; --text-2:#929EAA; --text-3:#6B7783;
+  --accent:#9DC6B4; --accent-dim:#4A6B5E; --alert:#D48A78; --gold:#D9B980;
+  --maxw:1080px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.68;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(157,198,180,.28)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(157,198,180,.25);transition:border-color .15s,color .15s}
 a:hover,a:focus-visible{border-bottom-color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--accent);color:var(--bg);padding:8px 14px}
+.skip:focus{left:8px}
 
 /* SCROLL PROGRESS */
-.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;background:transparent;pointer-events:none}
-.prog span{display:block;height:100%;width:0;background:var(--accent);opacity:.8}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;pointer-events:none}
+.prog span{display:block;height:100%;width:0;background:var(--accent);opacity:.85}
 
 /* REVEAL */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* NAV */
-.nav{border-bottom:1px solid var(--line-soft);position:sticky;top:0;background:rgba(15,20,24,.93);backdrop-filter:blur(10px);z-index:20}
-.nav-in{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.nav-links{display:flex;gap:22px}
-.nav-links a{color:var(--text-2);border-bottom:0}
+.nav{border-bottom:1px solid var(--line-soft);position:sticky;top:0;background:rgba(14,19,23,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:20}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:15px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.nav-in > span{color:var(--text);white-space:nowrap}
+.nav-links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--text-2);border-bottom:0;white-space:nowrap}
 .nav-links a:hover,.nav-links a:focus-visible,.nav-links a.here{color:var(--accent)}
 
 /* HERO */
-.hero{display:grid;grid-template-columns:1fr 264px;gap:56px;align-items:center;padding:76px 0 62px;position:relative}
-.hero::after{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:120vw;height:100%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 50% 60% at 30% 45%,rgba(157,198,180,.055),transparent 70%)}
+.hero{display:grid;grid-template-columns:1fr 270px;gap:60px;align-items:center;padding:80px 0 40px;position:relative}
+.hero::after{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:120vw;height:100%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 50% 60% at 30% 45%,rgba(157,198,180,.06),transparent 70%)}
 .eyebrow{color:var(--accent);margin:0 0 22px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
 .eyebrow::before{content:'';width:26px;height:1px;background:var(--accent-dim);flex:none}
 h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(3.2rem,8.5vw,5.4rem);line-height:1;letter-spacing:-.028em;margin:0 0 24px}
-.lead{font-size:clamp(1.15rem,2.2vw,1.42rem);line-height:1.45;margin:0 0 18px;max-width:26ch;font-weight:500;font-family:"Newsreader",Georgia,serif}
-.blurb{color:var(--text-2);max-width:52ch;margin:0 0 30px;font-size:15.5px}
+.lead{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.2rem,2.3vw,1.5rem);line-height:1.42;margin:0 0 18px;max-width:30ch;font-weight:400}
+.lead em{color:var(--accent);font-style:italic}
+.blurb{color:var(--text-2);max-width:56ch;margin:0 0 30px;font-size:15.5px}
 .cta{display:flex;flex-wrap:wrap;gap:9px}
 .cta a{border:1px solid var(--line);color:var(--text-2);padding:9px 16px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;background:var(--surface);transition:border-color .15s,color .15s,background .15s,transform .15s}
 .cta a:hover,.cta a:focus-visible{border-color:var(--accent);color:var(--accent);background:var(--surface-2);transform:translateY(-1px)}
+.cta a.primary{border-color:var(--accent-dim);color:var(--accent)}
 
 .portrait{margin:0;position:relative}
 .portrait::before,.portrait::after{content:'';position:absolute;width:16px;height:16px;border:1px solid var(--accent);opacity:.6;transition:opacity .3s}
 .portrait::before{top:-5px;left:-5px;border-right:0;border-bottom:0}
 .portrait::after{bottom:26px;right:-5px;border-left:0;border-top:0}
-.portrait img{display:block;width:100%;height:auto;border:1px solid var(--line);filter:grayscale(.42) contrast(1.04) brightness(.93);transition:filter .5s ease}
+.portrait img{display:block;width:100%;height:auto;border:1px solid var(--line);filter:grayscale(.4) contrast(1.04) brightness(.94);transition:filter .5s ease}
 .portrait:hover img{filter:none}
 .portrait:hover::before,.portrait:hover::after{opacity:1}
 .portrait figcaption{margin-top:11px;color:var(--text-2);font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.11em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
 
+/* STAT STRIP */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-soft);background:var(--surface);margin:10px 0 0}
+.stat{padding:18px 20px;border-right:1px solid var(--line-soft)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--text);letter-spacing:-.01em}
+.stat span{display:block;color:var(--text-2);font-size:12.5px;line-height:1.4;margin-top:6px}
+
 /* SECTIONS */
-.sec-title{display:flex;align-items:baseline;gap:18px;padding:66px 0 16px;border-bottom:1px solid var(--line)}
+.sec-title{display:flex;align-items:baseline;gap:18px;padding:72px 0 16px;border-bottom:1px solid var(--line)}
 .sec-title .num{color:var(--accent-dim);flex:none}
-.sec-title h2{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:1.75rem;margin:0;letter-spacing:-.015em}
+.sec-title h2{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:1.8rem;margin:0;letter-spacing:-.015em}
 .sec-title .aside{color:var(--text-2);margin-left:auto;flex:none}
+.intro{color:var(--text-2);max-width:68ch;margin:22px 0 0;font-size:15.5px}
 
 /* CARDS */
 .stack{display:grid;gap:14px;padding-top:22px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:22px}
 .card{background:var(--surface);border:1px solid var(--line-soft);padding:24px 26px 26px;position:relative;transition:border-color .22s,background .22s,transform .22s}
 .card:hover{border-color:var(--line);background:var(--surface-2);transform:translateY(-2px)}
 .card .kicker{color:var(--accent);margin:0 0 10px;display:block}
-.card h3{font-weight:600;font-size:1.12rem;margin:0 0 5px;line-height:1.38;padding-right:52px}
-.card .venue{color:var(--text-2);font-size:14px;margin:0 0 13px;font-family:"IBM Plex Mono",monospace;letter-spacing:.02em}
+.card h3{font-weight:600;font-size:1.12rem;margin:0 0 5px;line-height:1.38}
+.card.has-glyph h3{padding-right:52px}
+.card .venue{color:var(--text-2);font-size:13.5px;margin:0 0 13px;font-family:"IBM Plex Mono",monospace;letter-spacing:.02em}
 .card p{color:var(--text-2);margin:0 0 11px;font-size:15.5px}
 .card p:last-child{margin-bottom:0}
 .card em{font-style:italic;color:var(--text)}
+.card strong{color:var(--text);font-weight:600}
 .flagcard{border-left:2px solid var(--accent-dim)}
-.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--bg);background:var(--accent);padding:2px 7px;vertical-align:3px;margin-left:9px;font-weight:500}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--bg);background:var(--accent);padding:2px 7px;vertical-align:3px;margin-left:9px;font-weight:500;white-space:nowrap}
 .tag-o{background:none;color:var(--text-2);border:1px solid var(--line)}
+.tag-g{background:var(--gold)}
+ul.pts{margin:0;padding:0;list-style:none}
+ul.pts li{position:relative;padding-left:18px;color:var(--text-2);font-size:15.5px;margin:0 0 9px}
+ul.pts li:last-child{margin-bottom:0}
+ul.pts li::before{content:'';position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--accent-dim)}
+ul.pts li strong{color:var(--text)}
 
-/* PROJECT GLYPHS */
+/* GLYPHS */
 .glyph{position:absolute;top:22px;right:24px;width:38px;height:38px;opacity:.4;transition:opacity .28s,transform .28s}
 .card:hover .glyph{opacity:.95;transform:scale(1.06)}
 .glyph svg{display:block;width:100%;height:100%}
 .glyph path,.glyph circle,.glyph rect,.glyph line{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .glyph .fillx{fill:var(--accent);stroke:none}
 
-/* INTERACTIVE RIG */
-.band{margin:34px 0 0;border:1px solid var(--line-soft);background:var(--surface);padding:26px 28px 22px}
+/* INTERACTIVE FIGURES */
+.band{margin:14px 0 0;border:1px solid var(--line-soft);background:var(--surface);padding:26px 28px 22px}
+.band-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line-soft)}
+.band-h h3{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:1.3rem}
+.band-h .mono{color:var(--text-3)}
 .rig-grid{display:grid;grid-template-columns:1fr 340px;gap:34px;align-items:center}
 .rig-grid svg{display:block;width:100%;height:auto}
 
@@ -117,7 +162,7 @@ h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(3.2rem
 .layer:hover,.layer.on{border-color:var(--line);background:var(--surface-2)}
 .layer.on .ln-num{color:var(--accent)}
 
-.readout{display:flex;gap:22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
+.readout{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
 .readout b{color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
 .readout b.warn{color:var(--alert)}
 
@@ -126,10 +171,10 @@ h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(3.2rem
 .steps button:hover{border-color:var(--line);color:var(--text)}
 .steps button.on{border-color:var(--accent);color:var(--accent);background:var(--surface-2)}
 .steps .play{margin-left:auto;border-color:var(--accent-dim);color:var(--accent)}
-.band figcaption{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);color:var(--text-2);font-size:13.5px;max-width:78ch}
+.band figcaption{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);color:var(--text-2);font-size:13.5px;max-width:80ch;min-height:3.2em}
 .band figcaption b{color:var(--text);font-weight:500}
 
-/* SVG rig internals */
+/* rig internals */
 #rig .obj{fill:rgba(157,198,180,.05);stroke:var(--text-2);stroke-width:1.3}
 #rig .xh{stroke:var(--text-2);stroke-width:1;opacity:.4}
 #rig .limb{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -140,7 +185,6 @@ h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(3.2rem
 #rig .finger,#rig .payload,#rig .vecs,#rig .sensor{transition:transform .7s cubic-bezier(.34,1.2,.5,1),opacity .5s ease}
 #rig .sensor{opacity:.35}
 #rig .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--text-2);letter-spacing:.06em}
-
 #rig[data-state="approach"] .f1{transform:translate(9px,-20px)}
 #rig[data-state="approach"] .f2{transform:translate(20px,13px)}
 #rig[data-state="approach"] .f3{transform:translate(-20px,13px)}
@@ -157,105 +201,180 @@ h1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(3.2rem
 #rig[data-hl="1"] .s1 .base,#rig[data-hl="2"] .s2 .jt{stroke-width:3}
 @media (prefers-reduced-motion:reduce){#rig .finger,#rig .payload,#rig .vecs,#rig .sensor{transition:none}}
 
+/* escapement figure */
+.esc-grid{display:grid;grid-template-columns:1fr 300px;gap:34px;align-items:center}
+#esc{display:block;width:100%;height:auto}
+#esc .ax{stroke:var(--line);stroke-width:1}
+#esc .grid{stroke:var(--line-soft);stroke-width:1}
+#esc .zone{fill:rgba(212,138,120,.08)}
+#esc .curve{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}
+#esc .trail{fill:none;stroke:var(--accent);stroke-width:5;opacity:.18;stroke-linecap:round}
+#esc .dot{fill:var(--bg);stroke:var(--accent);stroke-width:2.4}
+#esc .dot.hot{stroke:var(--alert)}
+#esc .pulse{fill:none;stroke:var(--alert);stroke-width:1.5;opacity:0}
+#esc .lbl{font-family:"IBM Plex Mono",monospace;font-size:10px;fill:var(--text-3);letter-spacing:.08em}
+#esc .zl{fill:var(--alert);opacity:.8}
+.key{position:relative;height:118px;border:1px solid var(--line-soft);background:var(--bg);margin-bottom:16px;overflow:hidden}
+.key .bed{position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(45deg,var(--line-soft) 0 4px,transparent 4px 9px);border-top:1px solid var(--line)}
+.key .k{position:absolute;left:22%;right:22%;top:14px;height:58px;background:#E8E4DA;border-radius:0 0 4px 4px;box-shadow:0 2px 0 #B9B4A8;transition:box-shadow .2s}
+.key .k.hot{box-shadow:0 2px 0 #B9B4A8,0 0 0 2px var(--alert)}
+.key .finger{position:absolute;left:50%;width:26px;height:30px;margin-left:-13px;top:-16px;border-radius:13px 13px 10px 10px;background:var(--surface-2);border:1px solid var(--accent-dim)}
+.range{width:100%;accent-color:var(--accent);margin:6px 0 4px}
+.esc-phase{font-family:"Newsreader",Georgia,serif;font-size:1.15rem;margin:10px 0 2px;color:var(--text)}
+.esc-note{color:var(--text-2);font-size:13.5px;margin:0}
+
+/* PUBLICATIONS */
+.filters{display:flex;flex-wrap:wrap;gap:7px;padding-top:22px}
+.filters button{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;background:none;border:1px solid var(--line-soft);color:var(--text-2);padding:7px 12px;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.filters button:hover{border-color:var(--line);color:var(--text)}
+.filters button.on{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+.filters button sup{color:var(--text-3);margin-left:4px;font-size:9px}
+.pubs{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+.pub{display:grid;grid-template-columns:54px 1fr 120px;gap:0 22px;padding:20px 0 20px;border-bottom:1px solid var(--line-soft);transition:background .2s}
+.pub[hidden]{display:none}
+.pub .code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);padding-top:3px}
+.pub h3{font-size:1.04rem;font-weight:600;line-height:1.4;margin:0 0 6px}
+.pub .auth{color:var(--text-2);font-size:14.5px;margin:0 0 3px}
+.pub .auth b{color:var(--text);font-weight:600}
+.pub .where{color:var(--text-2);font-size:14.5px;margin:0}
+.pub .where i{color:var(--text)}
+.pub .meta{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--text-2);padding-top:3px}
+.pub .meta .tag{margin:6px 0 0;display:inline-block}
+.pub .note{color:var(--text-3);font-size:13px;margin:6px 0 0}
+
 /* ROWS */
-.rows{padding:24px 0 6px}
-.row{display:grid;grid-template-columns:118px 1fr;gap:0 30px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.rows{padding:24px 0 6px;margin:0}
+.row{display:grid;grid-template-columns:170px 1fr;gap:0 30px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
 .row:last-child{border-bottom:0}
 .row dt{color:var(--accent-dim);font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;padding-top:5px}
 .row dd{margin:0;color:var(--text);font-size:15.5px}
 .row dd span{color:var(--text-2)}
 
-/* FOOTER */
-footer{margin-top:78px;border-top:1px solid var(--line);background:var(--surface);padding:44px 0 62px}
-.foot-h{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.7rem,4.5vw,2.5rem);margin:0 0 22px;letter-spacing:-.015em}
-footer p{color:var(--text-2);font-size:14px;margin:22px 0 0;max-width:52ch}
+/* HONOURS */
+.honours{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line-soft)}
+.honours li{display:grid;grid-template-columns:90px 1fr;gap:0 22px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+.honours .yr{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);letter-spacing:.08em;padding-top:4px}
+.honours h3{margin:0 0 3px;font-size:1rem;font-weight:600}
+.honours p{margin:0;color:var(--text-2);font-size:14.5px}
 
-@media (max-width:900px){.rig-grid{grid-template-columns:1fr;gap:24px}}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding:46px 0 40px}.portrait{max-width:210px}.two{grid-template-columns:1fr}.sec-title{padding-top:46px}}
-@media (max-width:600px){.row{grid-template-columns:1fr;gap:0}.row dt{padding:0 0 3px}.nav-links{gap:15px}.card{padding:20px 20px 22px}.band{padding:18px 15px 15px}.glyph{width:30px;height:30px;top:18px;right:18px}.card h3{padding-right:40px}.steps .play{margin-left:0}}
+/* SKILLS */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:22px}
+.skill{background:var(--surface);border:1px solid var(--line-soft);padding:20px 22px}
+.skill h3{margin:0 0 12px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;color:var(--text);border:1px solid var(--line);padding:3px 10px;background:var(--bg);line-height:1.5}
+
+/* FOOTER */
+footer{margin-top:84px;border-top:1px solid var(--line);background:var(--surface);padding:52px 0 60px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.foot-h{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 16px;letter-spacing:-.015em}
+footer p{color:var(--text-2);font-size:14.5px;margin:0 0 22px;max-width:54ch}
+.ref{border-left:2px solid var(--accent-dim);padding:4px 0 4px 18px}
+.ref .mono{color:var(--accent-dim);display:block;margin-bottom:8px}
+.ref h3{margin:0 0 4px;font-size:1.02rem;font-weight:600}
+.ref p{margin:0 0 6px;font-size:14px}
+.copy{margin-top:44px;padding-top:18px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--text-3)}
+
+@media (max-width:920px){.rig-grid,.esc-grid{grid-template-columns:1fr;gap:24px}.three{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding:50px 0 32px}.portrait{max-width:210px}.two,.skills,.foot-grid{grid-template-columns:1fr}.sec-title{padding-top:52px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}.nav-in > span{display:none}}
+@media (max-width:640px){.three{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}.row dt{padding:0 0 3px}.nav-links{gap:16px}.card{padding:20px 20px 22px}.band{padding:18px 15px 15px}.glyph{width:30px;height:30px;top:18px;right:18px}.card.has-glyph h3{padding-right:40px}.steps .play{margin-left:0}.pub{grid-template-columns:40px 1fr;gap:0 14px}.pub .meta{grid-column:2;text-align:left;padding-top:8px}.pub .meta .tag{margin-left:8px;margin-top:0}.honours li{grid-template-columns:1fr}.honours .yr{padding:0 0 3px}.sec-title .aside{display:none}}
 @media print{
   body{background:#fff;color:#000;font-size:10pt}
-  .nav,.band,.cta,.prog,.hero::after,.glyph{display:none}
+  .nav,.band,.cta,.prog,.hero::after,.glyph,.filters,.skip{display:none}
   a{color:#000;border:0}
-  .card{background:#fff;border:1px solid #ddd;break-inside:avoid;padding:8pt 0}
-  .card p,.row dd span,.blurb{color:#333}
+  .card,.skill,.stats{background:#fff;border:1px solid #ddd;break-inside:avoid}
+  .card p,.row dd span,.blurb,ul.pts li,.pub .auth,.pub .where,.honours p,footer p{color:#333}
+  .pub[hidden]{display:grid}
   .portrait img{filter:grayscale(1);max-width:110px}
   h1{font-size:26pt}
+  footer{background:#fff}
   .js .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <div class="prog"><span id="progBar"></span></div>
 
-<nav class="nav">
+<nav class="nav" aria-label="Sections">
   <div class="nav-in mono">
     <span>Shubh Shukla</span>
     <div class="nav-links">
-      <a href="#research">Research</a><a href="#projects">Projects</a>
-      <a href="#experience">Experience</a><a href="#background">Background</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
-<header class="hero wrap">
-  <div class="rv">
-    <p class="eyebrow mono"><a href="https://nisarlab.org" target="_blank" rel="noopener noreferrer">NISAR Lab</a> · Kyoto University of Advanced Science</p>
-    <h1>Shubh Shukla</h1>
-    <p class="lead">I build hands that catch a slip before the object is gone.</p>
-    <p class="blurb">Robotics undergraduate working on reflexive grip control — a three-layer sensing stack that gets stable, adaptive grasping out of a tendon-driven hand without expensive tactile sensors. First author on two papers. Most of it runs on hardware I built and assembled myself.</p>
-    <div class="cta">
-      <a href="mailto:shubhshukla192007@gmail.com">Email</a>
-      <a href="https://github.com/shubhshukla192007-lang" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/shubh-shukla-317bb934a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="#research">Publications</a>
+<header class="wrap">
+  <div class="hero">
+    <div class="rv">
+      <p class="eyebrow mono"><a href="https://nisarlab.org/" target="_blank" rel="noopener noreferrer">NISAR Laboratory</a> · Kyoto University of Advanced Science</p>
+      <h1>Shubh Shukla</h1>
+      <p class="lead">Between a robot that moves precisely and a hand that can hold something it has never seen&nbsp;— <em>contact, grip force, the instant an object begins to slip.</em></p>
+      <p class="blurb">B.Eng. candidate in Mechanical and Electrical Systems Engineering and undergraduate researcher in tactile sensing, reflexive grasp control and wearable haptics. My work argues that much of what makes a grasp reliable comes from cheap sensing used well rather than from costlier hardware. I am working to become a hardware-first researcher — one who designs and builds the device rather than inheriting it — heading toward doctoral study.</p>
+      <div class="cta">
+        <a class="primary" href="mailto:2024m675@kuas.ac.jp">Email</a>
+        <a href="#publications">Publications</a>
+        <a href="https://github.com/shubhshukla192007-lang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/shubh-shukla-317bb934a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
+    <figure class="portrait rv">
+      <img src="shubh.jpg" alt="Portrait of Shubh Shukla" width="680" height="680">
+      <figcaption><span>Kyoto, Japan</span><span>2026</span></figcaption>
+    </figure>
   </div>
-  <figure class="portrait rv">
-    <img src="shubh.jpg" alt="Shubh Shukla" width="680" height="680">
-    <figcaption><span>Kyoto, Japan</span><span>2026</span></figcaption>
-  </figure>
+
+  <div class="stats rv" aria-label="At a glance">
+    <div class="stat"><b>4</b><span>papers &amp; abstracts in 2026 — first author on two</span></div>
+    <div class="stat"><b>3.79</b><span>GPA / 4.0, latest semester</span></div>
+    <div class="stat"><b>Top&nbsp;8</b><span>Student Innovation Challenge, AsiaHaptics 2026</span></div>
+    <div class="stat"><b>Type&nbsp;I</b><span>KUAS-E Scholarship, highest merit tier</span></div>
+  </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- 01 RESEARCH -->
 <section class="wrap" id="research">
-  <div class="sec-title rv"><span class="num mono">01</span><h2>Research</h2><span class="aside mono">First author, both</span></div>
+  <div class="sec-title rv"><span class="num mono">01</span><h2>Research</h2><span class="aside mono">Haptics · dexterous manipulation</span></div>
 
-  <div class="stack">
-    <article class="card flagcard rv">
-      <span class="kicker mono">Conference · January 2026</span>
-      <h3>A Low-Cost Three-Layer Sensing Architecture for Reflexive Grip Control in Prosthetic and Robotic Hands<span class="tag">Published</span></h3>
-      <p class="venue">AROB 31st 2026 — B-Con Plaza, Beppu, Japan</p>
-      <p>Stable grasping normally costs either expensive fingertip tactile sensors or heavy control. This gets it from three cheap layers instead: a mechanical micro-switch for limit detection, motor-current-based force estimation from a single sensor, and a piezoelectric vibration sensor for slip. Validated on physical hardware rather than in simulation.</p>
+  <div class="two" style="padding-top:22px">
+    <article class="card flagcard has-glyph rv">
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="8"/><path d="M20 3 v7"/><path d="M5 30 l6-4"/><path d="M35 30 l-6-4"/><circle class="fillx" cx="20" cy="20" r="1.6"/></svg></span>
+      <span class="kicker mono">Interest 01</span>
+      <h3>Tactile sensing and reflexive grasp control</h3>
+      <p>Low-cost sensing architectures that let robotic and prosthetic hands detect contact, estimate grip force and catch incipient slip without high-end tactile arrays; thresholds the system derives per grasp in place of hand-tuned ones; and the trade-offs between sensing cost, reflex latency and grasp reliability.</p>
     </article>
-
-    <article class="card flagcard rv">
-      <span class="kicker mono">Journal · under review</span>
-      <h3>Object-Adaptive Slip Detection and Reflexive Grasp Control for Low-Cost Robotic Hands<span class="tag tag-o">In review</span></h3>
-      <p class="venue">International Journal of Control, Automation and Systems</p>
-      <p>Extends the sensing architecture into a closed loop that adapts to what is being held. Rather than applying one fixed holding force to every object, detection and grasp response adjust to the object, so the hand grips only as hard as that object needs.</p>
+    <article class="card flagcard has-glyph rv">
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="11" y="19" width="15" height="17" rx="3"/><path d="M14.5 19 v-6"/><path d="M19 19 v-9"/><path d="M23 19 v-6"/><path d="M30 15 a6 6 0 0 1 0 10"/><path d="M34 12 a10 10 0 0 1 0 16"/></svg></span>
+      <span class="kicker mono">Interest 02</span>
+      <h3>Wearable haptic interfaces</h3>
+      <p>Kinesthetic devices that render realistic force profiles to the bare hand: passive mechanisms that resist rather than actuate, and self-sensing actuators that estimate contact force without a separate sensing layer.</p>
     </article>
   </div>
 
-  <!-- INTERACTIVE FIGURE -->
-  <figure class="band rv">
+  <!-- FIGURE 1: grasp rig -->
+  <figure class="band rv" style="margin-top:14px">
+    <div class="band-h"><h3>Three layers, one reflex</h3><span class="mono">Interactive · schematic</span></div>
     <div class="rig-grid">
       <div>
         <svg id="rig" data-state="hold" data-hl="0" viewBox="0 0 460 400" role="img" aria-label="Interactive diagram of a three-contact grasp showing the approach, contact, hold, slip and regrip phases and which sensing layer is active in each.">
           <defs>
-            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--alert)"/></marker>
-            <marker id="arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D48A78"/></marker>
+            <marker id="arwg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9DC6B4"/></marker>
           </defs>
-
           <g class="payload">
             <circle class="obj" cx="230" cy="190" r="72"/>
             <line class="xh" x1="230" y1="178" x2="230" y2="202"/>
             <line class="xh" x1="218" y1="190" x2="242" y2="190"/>
           </g>
-
           <g class="finger f1">
             <path class="limb" d="M278 26 L254 78 L230 112"/>
             <g class="sensor s2"><circle class="jt" cx="254" cy="78" r="5.5"/></g>
@@ -274,38 +393,34 @@ footer p{color:var(--text-2);font-size:14px;margin:22px 0 0;max-width:52ch}
             <g class="sensor s1"><rect class="base" x="48" y="312" width="12" height="12" rx="1.5"/></g>
             <g class="sensor s3"><rect class="pad" x="149" y="227" width="30" height="6" rx="3" transform="rotate(60 164 230)"/></g>
           </g>
-
           <g class="vecs">
             <line class="vec" x1="230" y1="88" x2="230" y2="124"/>
             <line class="vec" x1="322" y1="248" x2="288" y2="226"/>
             <line class="vec" x1="138" y1="248" x2="172" y2="226"/>
           </g>
-
           <text class="lbl" x="230" y="378" text-anchor="middle">tendon-driven three-contact grasp</text>
         </svg>
       </div>
-
       <div>
         <button class="layer" data-layer="1" type="button">
           <span class="ln-num">01</span>
-          <span><span class="ln-h">Mechanical micro-switch</span><br><span class="ln-s">Limit detection — stops the joint safely</span></span>
+          <span><span class="ln-h">Micro-switch contact detection</span><br><span class="ln-s">Knows the instant each finger touches</span></span>
         </button>
         <button class="layer" data-layer="2" type="button">
           <span class="ln-num">02</span>
-          <span><span class="ln-h">Motor current sensing</span><br><span class="ln-s">Grip force estimated from one sensor, no load cell</span></span>
+          <span><span class="ln-h">Multiplexed motor-current force estimation</span><br><span class="ln-s">Grip force read from the motors themselves — no load cell</span></span>
         </button>
         <button class="layer" data-layer="3" type="button">
           <span class="ln-num">03</span>
-          <span><span class="ln-h">Piezoelectric vibration sensor</span><br><span class="ln-s">Catches incipient slip, triggers reflexive regrip</span></span>
+          <span><span class="ln-h">Piezoelectric slip sensing</span><br><span class="ln-s">Catches incipient slip and fires a reflexive regrip</span></span>
         </button>
-
-        <div class="readout">
-          <span>Force <b id="rF">2.40 N</b></span>
-          <span>Slip <b id="rS">0.00 mm</b></span>
+        <div class="readout" aria-live="polite">
+          <span>Phase <b id="rP">Hold</b></span>
+          <span>Grip <b id="rF">steady</b></span>
+          <span>Slip <b id="rS">none</b></span>
         </div>
       </div>
     </div>
-
     <div class="steps" id="steps">
       <button type="button" data-step="approach">Approach</button>
       <button type="button" data-step="contact">Contact</button>
@@ -314,150 +429,282 @@ footer p{color:var(--text-2);font-size:14px;margin:22px 0 0;max-width:52ch}
       <button type="button" data-step="regrip">Regrip</button>
       <button type="button" class="play" id="playBtn">▶ Play cycle</button>
     </div>
-
     <figcaption id="rigCap"><b>Hold.</b> Motor current alone estimates how hard the hand is squeezing — no load cell, no fingertip tactile array. Step through the cycle, or click a layer to see where it sits on the hand.</figcaption>
+  </figure>
+
+  <!-- FIGURE 2: escapement -->
+  <figure class="band rv">
+    <div class="band-h"><h3>Feeling a piano key that isn't there</h3><span class="mono">Interactive · illustrative shape, not measured data</span></div>
+    <div class="esc-grid">
+      <div>
+        <svg id="esc" viewBox="0 0 520 300" role="img" aria-label="Illustrative force versus key-displacement curve of a piano key, with a non-monotonic escapement bump where the passive device fires resistance pulses.">
+          <g id="escGrid"></g>
+          <rect class="zone" id="escZone" x="0" y="20" width="0" height="236"/>
+          <path class="trail" id="escTrail" d=""/>
+          <path class="curve" id="escCurve" d=""/>
+          <circle class="pulse" id="escPulse" r="10"/>
+          <circle class="dot" id="escDot" r="6"/>
+          <line class="ax" x1="50" y1="256" x2="500" y2="256"/>
+          <line class="ax" x1="50" y1="20" x2="50" y2="256"/>
+          <text class="lbl" x="500" y="278" text-anchor="end">KEY DISPLACEMENT →</text>
+          <text class="lbl" x="42" y="16" text-anchor="start">FORCE AT FINGERTIP</text>
+          <text class="lbl zl" id="escZoneLbl" x="0" y="36" text-anchor="middle">ESCAPEMENT</text>
+        </svg>
+      </div>
+      <div>
+        <div class="key" aria-hidden="true"><div class="k" id="escKey"><div class="finger"></div></div><div class="bed"></div></div>
+        <label class="mono" for="escRange" style="color:var(--text-2)">Press the key</label>
+        <input class="range" id="escRange" type="range" min="0" max="1000" value="0">
+        <p class="esc-phase" id="escPhase">Free travel</p>
+        <p class="esc-note" id="escNote">Resistance grows smoothly as the key goes down.</p>
+      </div>
+    </div>
+    <figcaption>A real piano key does not push back monotonically: near the bottom of the stroke the escapement gives a brief bump and release that players feel as a "click". The <b>ICRSA 2026</b> device reproduces that profile on a bare fingertip with a <b>passive</b> electromagnetic resistance mechanism — no motor pushing back — fired by displacement-triggered, velocity-adapted pulses. Drag the slider to press the key.</figcaption>
   </figure>
 </section>
 
-<!-- 02 PROJECTS -->
-<section class="wrap" id="projects">
-  <div class="sec-title rv"><span class="num mono">02</span><h2>Projects</h2><span class="aside mono">Built, not theorised</span></div>
+<!-- 02 PUBLICATIONS -->
+<section class="wrap" id="publications">
+  <div class="sec-title rv"><span class="num mono">02</span><h2>Publications &amp; Presentations</h2><span class="aside mono">Own name in bold</span></div>
 
-  <div class="stack">
-    <article class="card flagcard rv">
-      <span class="glyph"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="8"/><path d="M20 3 v7"/><path d="M5 30 l6-4"/><path d="M35 30 l-6-4"/><circle class="fillx" cx="20" cy="20" r="1.6"/></svg></span>
-      <span class="kicker mono">Sep 2024 – present · KUAS</span>
-      <h3>Next-generation prosthetic hand<span class="tag">Active</span></h3>
-      <p class="venue">Reflexive grip control · tendon-driven</p>
-      <p>High-end robotic hands buy stable grasping with expensive tactile sensors and heavy control; low-cost hands give up force and slip control entirely. This closes the gap. The target is stable, adaptive grasping with no tactile or force sensors in the fingertips at all — the architecture published at AROB 2026, with the object-adaptive extension under review at IJCAS.</p>
-    </article>
+  <div class="filters rv" id="pubFilters" role="group" aria-label="Filter publications">
+    <button type="button" class="on" data-f="all">All<sup>8</sup></button>
+    <button type="button" data-f="journal">Journal<sup>1</sup></button>
+    <button type="button" data-f="conf">Conference<sup>2</sup></button>
+    <button type="button" data-f="abstract">Extended abstract<sup>1</sup></button>
+    <button type="button" data-f="poster">Poster<sup>3</sup></button>
+    <button type="button" data-f="talk">Participation<sup>1</sup></button>
   </div>
 
-  <div class="two">
-    <article class="card rv">
-      <span class="glyph"><svg viewBox="0 0 40 40"><rect x="11" y="19" width="15" height="17" rx="3"/><path d="M14.5 19 v-6"/><path d="M19 19 v-9"/><path d="M23 19 v-6"/><path d="M30 15 a6 6 0 0 1 0 10"/><path d="M34 12 a10 10 0 0 1 0 16"/></svg></span>
-      <span class="kicker mono">Ongoing · NISAR Lab</span>
-      <h3>Haptic glove<span class="tag">Active</span></h3>
-      <p class="venue">Force feedback · operator side</p>
-      <p>The glove that drives the robotic hand, completing the manipulation testbed. Sensing, electronics and assembly end to end.</p>
-    </article>
-
-    <article class="card rv">
-      <span class="glyph"><svg viewBox="0 0 40 40"><path d="M13 5 C26 13, 13 27, 26 35"/><path d="M27 5 C14 13, 27 27, 14 35"/><path d="M15.5 12 h9"/><path d="M15.5 20 h9"/><path d="M15.5 28 h9"/></svg></span>
-      <span class="kicker mono">Mar 2025 · KUAS</span>
-      <h3>Synthetic DNA generation with a VAE</h3>
-      <p class="venue">Deep learning</p>
-      <p>A custom variational autoencoder trained on thousands of <em>E. coli</em> coding sequences using one-hot encoding and latent-space sampling. Built the preprocessing, training and post-generation pipelines, and evaluated outputs on GC content, diversity and sequence structure.</p>
-    </article>
-
-    <article class="card rv">
-      <span class="glyph"><svg viewBox="0 0 40 40"><path d="M11 12 a11 11 0 0 1 0 16"/><path d="M16 16 a6 6 0 0 1 0 8"/><circle class="fillx" cx="20" cy="20" r="1.8"/><path d="M25 20 h9"/><rect x="27" y="16.5" width="4" height="7" rx="1"/></svg></span>
-      <span class="kicker mono">Jul 2025 · KUAS</span>
-      <h3>RFID electromechanical locking mechanism</h3>
-      <p class="venue">With Amey Palkar and Jargalsaikhan Nyamdorj</p>
-      <p>A PN532 reader authenticates a tag, then an Arduino-driven stepper turns a toothed mechanism that converts rotary motion to linear travel to shift the locking rod. Teeth system and rod assembly designed in Fusion 360 and fabricated from scratch.</p>
-    </article>
-
-    <article class="card rv">
-      <span class="glyph"><svg viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="13" rx="1.5"/><path d="M12 14 v13"/><path d="M18 14 v13"/><path d="M24 14 v13"/><path d="M30 14 v13"/><path d="M10 6 q10 4 20 0"/></svg></span>
-      <span class="kicker mono">In progress · paper in prep</span>
-      <h3>VR piano tutor<span class="tag">Active</span></h3>
-      <p class="venue">Two-path note generation</p>
-      <p>Known pieces resolve against a MIDI library; anything unmatched falls through to an LLM that generates the sequence. The split keeps latency predictable without capping the repertoire.</p>
-    </article>
-
-    <article class="card rv">
-      <span class="glyph"><svg viewBox="0 0 40 40"><path d="M5 32 C14 32, 13 14, 22 14 C30 14, 30 26, 36 26"/><rect x="16" y="8" width="12" height="8" rx="1.5"/><circle class="fillx" cx="19" cy="18" r="1.3"/><circle class="fillx" cx="25" cy="18" r="1.3"/></svg></span>
-      <span class="kicker mono">Mechatronics Lab</span>
-      <h3>Line-following and obstacle-avoiding robot</h3>
-      <p class="venue">Three-person team build</p>
-      <p>Owned circuit design, electrical assembly, parts procurement and final integration, documented with full schematic and state-machine figures.</p>
-    </article>
-  </div>
+  <ol class="pubs rv" id="pubList">
+    <li class="pub" data-t="journal">
+      <span class="code">J1</span>
+      <div>
+        <h3>Object-Adaptive Slip Detection and Reflexive Grasp Control for Low-Cost Robotic Hands</h3>
+        <p class="auth"><b>S. Shukla</b>, S. Nisar</p>
+        <p class="where"><i>International Journal of Control, Automation and Systems</i> (IJCAS)</p>
+      </div>
+      <div class="meta">2026<br><span class="tag tag-o">Under review</span></div>
+    </li>
+    <li class="pub" data-t="conf">
+      <span class="code">C1</span>
+      <div>
+        <h3>Escapement-Like Kinesthetic Rendering with a Passive Wearable Device for a Virtual Piano</h3>
+        <p class="auth">M. A. Zahid, <b>S. Shukla</b>, R. M. Suarez Flores, S. Nisar</p>
+        <p class="where"><i>International Conference on Robotic Systems and Applications</i> (ICRSA)</p>
+      </div>
+      <div class="meta">2026<br><span class="tag">Accepted</span></div>
+    </li>
+    <li class="pub" data-t="conf">
+      <span class="code">C2</span>
+      <div>
+        <h3>A Low-Cost Three-Layer Sensing Architecture for Reflexive Grip Control in Prosthetic and Robotic Hands</h3>
+        <p class="auth"><b>S. Shukla</b>, S. Nisar</p>
+        <p class="where"><i>31st International Symposium on Artificial Life and Robotics</i> (AROB), Beppu, Japan · <a href="https://researchmap.jp/sajid-nisar/published_papers/53053057" target="_blank" rel="noopener noreferrer">researchmap</a></p>
+      </div>
+      <div class="meta">2026<br><span class="tag">Published</span></div>
+    </li>
+    <li class="pub" data-t="abstract">
+      <span class="code">E1</span>
+      <div>
+        <h3>Feel Muscles Anywhere: Twin Artificial-Muscle Pads for Tele-Physiotherapy</h3>
+        <p class="auth">R. M. Suarez Flores, K. Meitani, <b>S. Shukla</b>, A. Usman, K. H. Joshi, G. G. Nanayakkara, N. Pinzon Guayara, A. H. Ibrahim</p>
+        <p class="where"><i>AsiaHaptics 2026</i></p>
+        <p class="note">Top-8 finalist, Student Innovation Challenge.</p>
+      </div>
+      <div class="meta">2026<br><span class="tag">Accepted</span></div>
+    </li>
+    <li class="pub" data-t="poster">
+      <span class="code">P1</span>
+      <div>
+        <h3>Development of VR Training Content Using Hand Tracking and Motion Evaluation</h3>
+        <p class="where">Kyoto University of Advanced Science</p>
+      </div>
+      <div class="meta">Nov 2026</div>
+    </li>
+    <li class="pub" data-t="poster">
+      <span class="code">P2</span>
+      <div>
+        <h3>Robotic Hand and Grasping</h3>
+        <p class="where">Cornerstone Presentation, Kyoto University of Advanced Science</p>
+      </div>
+      <div class="meta">Mar 2026</div>
+    </li>
+    <li class="pub" data-t="poster">
+      <span class="code">P3</span>
+      <div>
+        <h3>Robotic Hand Development</h3>
+        <p class="where">Cornerstone Presentation, Kyoto University of Advanced Science</p>
+      </div>
+      <div class="meta">Mar 2025</div>
+    </li>
+    <li class="pub" data-t="talk">
+      <span class="code">T1</span>
+      <div>
+        <h3>International Conference of Chief Justices of the World</h3>
+        <p class="where">City Montessori School, Lucknow, India — attended online</p>
+      </div>
+      <div class="meta">Nov 2024</div>
+    </li>
+  </ol>
 </section>
 
 <!-- 03 EXPERIENCE -->
 <section class="wrap" id="experience">
-  <div class="sec-title rv"><span class="num mono">03</span><h2>Experience</h2><span class="aside mono">Industry</span></div>
-  <div class="stack">
-    <article class="card rv">
-      <span class="kicker mono">24 Aug – 4 Sep 2026</span>
-      <h3>Mechanical and Production Engineering Intern<span class="tag tag-o">Incoming</span></h3>
-      <p class="venue">Nidec India Pvt. Ltd. — Neemrana plant, Rajasthan</p>
-      <p>A two-week placement on the floor of a Japanese motor manufacturer's Indian plant, covering process observation, line documentation and improvement proposals inside a kaizen-driven production environment.</p>
-    </article>
-    <article class="card rv">
-      <span class="kicker mono">Nov 2022 – May 2023</span>
-      <h3>HTML Developer Intern</h3>
-      <p class="venue">FineSoft Technologies — India</p>
-      <p>Front-end development and graphic design: responsive pages in HTML, CSS and JavaScript with cross-browser compatibility, plus banners and branding material. Cut load times through lazy loading and performance work, handled CMS deployments, and customised templates per client.</p>
-    </article>
-    <article class="card rv">
-      <span class="kicker mono">Apr 2022 – May 2022</span>
-      <h3>Data Analyst Intern</h3>
-      <p class="venue">City Montessori School — Lucknow, India</p>
-      <p>Classified and catalogued procurement data against standardised product configuration formats. Wrote data-cleaning routines in Excel and Python to remove redundancy and enforce consistency, then documented the workflows as a guide for later interns.</p>
-    </article>
-  </div>
-</section>
-
-<!-- 04 BACKGROUND -->
-<section class="wrap" id="background">
-  <div class="sec-title rv"><span class="num mono">04</span><h2>Background</h2><span class="aside mono">Education, awards, skills</span></div>
+  <div class="sec-title rv"><span class="num mono">03</span><h2>Experience</h2><span class="aside mono">Research · industry</span></div>
 
   <div class="stack">
     <article class="card flagcard rv">
-      <span class="kicker mono">Aug 2024 – Aug 2028 · Kyoto, Japan</span>
-      <h3>Kyoto University of Advanced Science<span class="tag">Current</span></h3>
-      <p class="venue">B.Eng. Mechatronics, Robotics and Automation Engineering</p>
-      <p>A four-year engineering degree taught in English at the Faculty of Engineering. Core coursework runs through classical control theory, mechatronics, mobile robotics, circuit analysis and information processing, with the lab components weighted toward building and testing physical hardware rather than simulation alone.</p>
-      <p>Research member of the <a href="https://nisarlab.org" target="_blank" rel="noopener noreferrer">NISAR Lab</a> — Novel Intelligent Systems and Advanced Robotics, led by Dr. Sajid Nisar — working on haptics and dexterous manipulation. The prosthetic hand, the sensing architecture and both publications came out of this work. Funded in part by a JASSO scholarship.</p>
+      <span class="kicker mono">Nov 2025 – present · Kyoto</span>
+      <h3>Undergraduate Researcher — NISAR Laboratory<span class="tag">Current</span></h3>
+      <p class="venue">Novel Intelligent Systems &amp; Advanced Robotics, KUAS · Advisor: Dr. Sajid Nisar · <a href="https://nisarlab.org/" target="_blank" rel="noopener noreferrer">nisarlab.org</a></p>
+      <ul class="pts">
+        <li><strong>Three-layer sensing for reflexive grip control.</strong> Designed a sensing stack of micro-switch contact detection, multiplexed motor-current force estimation and piezoelectric slip sensing that achieves stable grasping on a tendon-driven hand without commercial tactile sensors.</li>
+        <li><strong>Object-adaptive slip detection.</strong> Replaced fixed slip thresholds with one computed per grasp during a settling window, feeding a band-energy pipeline with consecutive-sample voting and a controller pairing a slow regulating loop with a fast event-triggered reflex. Evaluated on a Kinova Gen2 manipulator across objects of differing weight, texture and compliance.</li>
+        <li><strong>Passive kinesthetic rendering in VR.</strong> Characterised the force–displacement response of real piano keys as a ground-truth escapement profile, then drove a passive electromagnetic resistance mechanism with displacement-triggered, velocity-adapted pulses to reproduce that non-monotonic profile on a bare fingertip without a physical keyboard.</li>
+        <li><strong>Self-sensing haptic glove.</strong> Developing a force-feedback glove driven by Peano-HASEL actuators in which capacitive self-sensing lets each actuator report its own deformation and estimate contact force, below the one-kilovolt baseline in the literature.</li>
+      </ul>
     </article>
   </div>
 
   <div class="two">
-    <article class="card rv">
-      <span class="kicker mono">Apr 2022 – Feb 2024 · Lucknow, India</span>
-      <h3>Senior High School Diploma</h3>
-      <p class="venue">City Montessori School, Lucknow</p>
-      <p>Physics, Mathematics, Chemistry, Computer Science and CIPQ — the science and computing track that led into engineering.</p>
-      <p>Named Student of the Year during this period, and selected for the Japan Science and Technology Agency's Sakura Science Exchange Program in March 2023, which was the first visit to Japan and the reason for applying to study here.</p>
+    <article class="card has-glyph rv">
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="4"/><path d="M20 8 v4"/><path d="M20 28 v4"/><path d="M8 20 h4"/><path d="M28 20 h4"/></svg></span>
+      <span class="kicker mono">Aug – Sep 2026 · Rajasthan, India</span>
+      <h3>R&amp;D Intern — Nidec Corporation</h3>
+      <p class="venue">Nidec India Pvt. Ltd. · Neemrana Factory</p>
+      <ul class="pts">
+        <li>Tested five to six distinct motor types across three lines: e-bike motors, home-appliance motors for microwave ovens and air conditioners, and automotive gear motors for sunroofs and windscreen wipers.</li>
+        <li>Studied the manufacturing process behind each line; received a letter of recommendation from the R&amp;D department.</li>
+      </ul>
     </article>
-
-    <article class="card rv">
-      <span class="kicker mono">Mar 2020 – Mar 2022 · Lucknow, India</span>
-      <h3>High School Diploma</h3>
-      <p class="venue">City Montessori School, Lucknow</p>
-      <p>Physics, Chemistry, Biology, Mathematics, Computer Science, ESL and Hindi — a broad science base before specialising.</p>
-      <p>Began volunteering as an educator with the Junior Youth Empowerment Program in March 2021, running sessions for younger students, and continued for three years.</p>
+    <article class="card has-glyph rv">
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="13" width="30" height="15" rx="6"/><circle cx="14" cy="20.5" r="3.5"/><circle cx="26" cy="20.5" r="3.5"/><path d="M17.5 20.5 h5"/></svg></span>
+      <span class="kicker mono">Apr 2026 – present · Tokyo</span>
+      <h3>VR Development — Asia Quest Co., Ltd.<span class="tag">Current</span></h3>
+      <p class="venue">Industry–university collaboration · Team lead</p>
+      <ul class="pts">
+        <li>Lead the five-member university side, developing VR scenarios delivered to an industry specification and review cycle.</li>
+        <li>Further details are under a non-disclosure agreement.</li>
+      </ul>
     </article>
   </div>
 
+  <div class="stack" style="padding-top:14px">
+    <article class="card rv">
+      <span class="kicker mono">2022 – 2024 · Lucknow, India</span>
+      <h3>Independent Research Project — Cambridge International Project Qualification<span class="tag tag-g">Graded A*</span></h3>
+      <p class="venue">City Montessori School · Assessed and graded by Cambridge</p>
+      <p>Compared magnetic and inertial confinement as routes to controlled nuclear fusion, weighing the two against each other on confinement performance; researched and written independently. <a href="https://drive.google.com/file/d/1dFnPXn9uM437Js-OifjQWBNbITPXi6sb/view?usp=sharing" target="_blank" rel="noopener noreferrer">Read the report</a>.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 04 PROJECTS -->
+<section class="wrap" id="projects">
+  <div class="sec-title rv"><span class="num mono">04</span><h2>Selected Engineering Projects</h2><span class="aside mono">Built, not theorised</span></div>
+
+  <div class="three">
+    <article class="card has-glyph rv">
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 32 C14 32, 13 14, 22 14 C30 14, 30 26, 36 26"/><rect x="16" y="8" width="12" height="8" rx="1.5"/><circle class="fillx" cx="19" cy="18" r="1.3"/><circle class="fillx" cx="25" cy="18" r="1.3"/></svg></span>
+      <span class="kicker mono">2026 · Mechatronics Lab</span>
+      <h3>Line-following, obstacle-avoiding robot</h3>
+      <p>Owned circuit design, electrical assembly, parts procurement and final integration for a three-person build; documented with full schematics and state-machine diagrams.</p>
+    </article>
+    <article class="card has-glyph rv">
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 12 a11 11 0 0 1 0 16"/><path d="M16 16 a6 6 0 0 1 0 8"/><circle class="fillx" cx="20" cy="20" r="1.8"/><path d="M25 20 h9"/><rect x="27" y="16.5" width="4" height="7" rx="1"/></svg></span>
+      <span class="kicker mono">2025</span>
+      <h3>RFID electromechanical lock</h3>
+      <p>An RFID reader triggers an Arduino-controlled stepper driving a toothed rotary-to-linear lock. All mechanical parts designed in Fusion 360 and fabricated in-house.</p>
+    </article>
+    <article class="card has-glyph rv">
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M13 5 C26 13, 13 27, 26 35"/><path d="M27 5 C14 13, 27 27, 14 35"/><path d="M15.5 12 h9"/><path d="M15.5 20 h9"/><path d="M15.5 28 h9"/></svg></span>
+      <span class="kicker mono">2025</span>
+      <h3>Synthetic DNA with a variational autoencoder</h3>
+      <p>Trained a VAE on thousands of <em>E. coli</em> coding sequences with one-hot encoding and latent-space sampling; built the preprocessing and analysis pipelines and evaluated outputs on GC content and diversity.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 05 BACKGROUND -->
+<section class="wrap" id="background">
+  <div class="sec-title rv"><span class="num mono">05</span><h2>Education &amp; Honours</h2><span class="aside mono">Kyoto · Lucknow</span></div>
+
+  <div class="stack">
+    <article class="card flagcard rv">
+      <span class="kicker mono">2024 – present · Kyoto, Japan</span>
+      <h3>Kyoto University of Advanced Science<span class="tag">Current</span></h3>
+      <p class="venue">B.Eng. Mechanical and Electrical Systems Engineering — Robotics, Haptics, Mechatronics</p>
+      <ul class="pts">
+        <li><strong>GPA 3.79 / 4.0</strong> in the latest semester.</li>
+        <li><strong>Advisor:</strong> Dr. Sajid Nisar, <a href="https://nisarlab.org/" target="_blank" rel="noopener noreferrer">NISAR Laboratory</a> — tactile sensing, reflexive grasp control and wearable haptic interfaces.</li>
+        <li><strong>KUAS-E Scholarship (Type I)</strong>, held continuously since 2024.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="two">
+    <article class="card rv">
+      <span class="kicker mono">2022 – 2024 · Lucknow, India</span>
+      <h3>Cambridge International A-Levels</h3>
+      <p class="venue">City Montessori School</p>
+      <p><strong>A*</strong> in Physics, Chemistry, Mathematics, Computer Science and the International Project Qualification.</p>
+    </article>
+    <article class="card rv">
+      <span class="kicker mono">2022 · Lucknow, India</span>
+      <h3>Cambridge IGCSE</h3>
+      <p class="venue">City Montessori School</p>
+      <p><strong>A*</strong> in all seven subjects taken: English, Physics, Chemistry, Mathematics, Computer Science, Biology and Hindi.</p>
+    </article>
+  </div>
+
+  <ul class="honours rv">
+    <li><span class="yr">2026</span><div><h3>Top-8 Finalist, Student Innovation Challenge — AsiaHaptics 2026</h3><p>Placed among the final eight entries in the conference's student innovation challenge.</p></div></li>
+    <li><span class="yr">2024 –</span><div><h3>KUAS-E Scholarship (Type I)</h3><p>The highest merit tier of the KUAS engineering scholarship, awarded at admission to a small number of Faculty of Engineering students and retained only through semesterly performance review; held continuously since entry.</p></div></li>
+    <li><span class="yr">2024</span><div><h3>JASSO Scholarship</h3><p>Competitive merit award for privately financed international students in Japan, from the Japan Student Services Organization.</p></div></li>
+    <li><span class="yr">2023</span><div><h3>Sakura Science Exchange Program</h3><p>Selective science and technology exchange programme of the Japan Science and Technology Agency, placing students chosen by their home institutions in Japanese universities and laboratories.</p></div></li>
+    <li><span class="yr">2023</span><div><h3>Student of the Year</h3><p>Awarded by CLAT Possible and The Times of India, Lucknow.</p></div></li>
+    <li><span class="yr">Member</span><div><h3>IEEE (Student Member) · The Robotics Society of Japan (RSJ)</h3><p>Professional memberships.</p></div></li>
+  </ul>
+</section>
+
+<!-- 06 SKILLS -->
+<section class="wrap" id="skills">
+  <div class="sec-title rv"><span class="num mono">06</span><h2>Technical Skills</h2><span class="aside mono">Hardware-first</span></div>
+  <div class="skills">
+    <div class="skill rv"><h3>Robotics &amp; Control</h3><div class="chips"><span>ROS</span><span>Webots</span><span>Kinova Gen2 / Gen3</span><span>Tendon-driven &amp; prosthetic hands</span><span>Forward &amp; inverse kinematics</span><span>Closed-loop sensor integration</span><span>Slip detection &amp; reflexive control</span><span>Event-driven FSM design</span></div></div>
+    <div class="skill rv"><h3>Sensing &amp; Signal Processing</h3><div class="chips"><span>Tactile &amp; force sensing</span><span>Motor-current force estimation</span><span>Piezoelectric sensing</span><span>Lidar navigation</span><span>Band-energy &amp; spectral analysis</span><span>Device characterisation</span></div></div>
+    <div class="skill rv"><h3>Electronics &amp; Embedded</h3><div class="chips"><span>Circuit design &amp; schematic capture</span><span>Arduino</span><span>Embedded sensor interfacing</span><span>Stepper &amp; servo actuation</span><span>RFID</span></div></div>
+    <div class="skill rv"><h3>Design &amp; Fabrication</h3><div class="chips"><span>Autodesk Fusion 360</span><span>3D printing</span><span>Machine-shop operation</span><span>In-house prototyping</span></div></div>
+    <div class="skill rv"><h3>Programming</h3><div class="chips"><span>Python</span><span>C / C++</span><span>C#</span><span>Java</span><span>MATLAB</span><span>LaTeX</span></div></div>
+    <div class="skill rv"><h3>Software &amp; Tools</h3><div class="chips"><span>Unity + Meta XR SDK</span><span>OpenXR hand tracking</span><span>PyTorch</span><span>TensorFlow</span><span>Git &amp; GitHub</span><span>Linux &amp; WSL</span></div></div>
+  </div>
   <dl class="rows rv">
-    <div class="row"><dt>Awards</dt><dd>JASSO Scholarship <span>— Japan Student Services Organization, Oct 2024. ¥300,000, awarded with KUAS.</span></dd></div>
-    <div class="row"><dt></dt><dd>Sakura Science Exchange Program <span>— Japan Science and Technology Agency, Mar 2023. First visit to Japan, touring research institutions.</span></dd></div>
-    <div class="row"><dt></dt><dd>Student of the Year <span>— City Montessori School, Lucknow.</span></dd></div>
-    <div class="row"><dt>Teaching</dt><dd>Junior Youth Empowerment Program <span>— Educator, Mar 2021 – Mar 2024. Three years of interactive sessions with younger students.</span></dd></div>
-    <div class="row"><dt></dt><dd>YLAC Oxfam Equality Club <span>— Educator, Feb 2022 – Mar 2023. Human rights and social equality initiatives.</span></dd></div>
-    <div class="row"><dt>Certified</dt><dd><span>Google IT Automation with Python — Python and the operating system, automating real-world tasks, troubleshooting and debugging, configuration management and the cloud, Git and GitHub.</span></dd></div>
-    <div class="row"><dt>Languages</dt><dd><span>English and Hindi (native), Japanese (elementary).</span></dd></div>
-    <div class="row"><dt>Code</dt><dd><span>C, Python, MATLAB, JavaScript, HTML and CSS.</span></dd></div>
-    <div class="row"><dt>Hardware</dt><dd><span>Autodesk Fusion 360, Arduino, analog circuit design, sensor integration, motor and stepper drivers, mechanical assembly and fabrication.</span></dd></div>
-    <div class="row"><dt>Tools</dt><dd><span>Webots, LaTeX and TikZ, Git, WSL and Ubuntu, Visual Studio.</span></dd></div>
+    <div class="row"><dt>Languages</dt><dd>English <span>— fluent, medium of instruction</span> · Hindi <span>— native</span> · Japanese <span>— conversational, two years of study</span></dd></div>
   </dl>
 </section>
 
 </main>
 
-<footer>
+<footer id="contact">
   <div class="wrap">
-    <h2 class="foot-h rv">Open to graduate research positions</h2>
-    <div class="cta rv">
-      <a href="mailto:shubhshukla192007@gmail.com">shubhshukla192007@gmail.com</a>
-      <a href="https://github.com/shubhshukla192007-lang" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/shubh-shukla-317bb934a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="foot-grid">
+      <div class="rv">
+        <h2 class="foot-h">Heading toward doctoral study in haptics &amp; manipulation.</h2>
+        <p>Based in Kyoto. Open to research collaborations, internships and graduate positions in tactile sensing, dexterous manipulation and haptic interfaces — always happy to talk hardware over email.</p>
+        <div class="cta">
+          <a class="primary" href="mailto:2024m675@kuas.ac.jp">2024m675@kuas.ac.jp</a>
+          <a href="https://github.com/shubhshukla192007-lang" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/shubh-shukla-317bb934a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="ref rv">
+        <span class="mono">Reference</span>
+        <h3>Dr. Sajid Nisar</h3>
+        <p>Associate Professor and Principal Investigator, Novel Intelligent Systems &amp; Advanced Robotics (NISAR) Laboratory, Kyoto University of Advanced Science</p>
+        <p>Research advisor since November 2025 and co-author on all three papers. · <a href="https://nisarlab.org/" target="_blank" rel="noopener noreferrer">nisarlab.org</a></p>
+      </div>
     </div>
-    <p>Based in Kyoto. Manipulation, tactile sensing and haptics — happy to talk about hardware over email.</p>
+    <div class="copy mono"><span>© 2026 Shubh Shukla</span><span>Kyoto, Japan</span></div>
   </div>
 </footer>
 
@@ -465,120 +712,168 @@ footer p{color:var(--text-2);font-size:14px;margin:22px 0 0;max-width:52ch}
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- anchor scrolling ---- */
+  /* anchor scrolling with sticky-nav offset */
   var nav = document.querySelector('.nav');
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
       var id = this.getAttribute('href').slice(1); if(!id) return;
       var el = document.getElementById(id); if(!el) return;
       e.preventDefault();
-      var y = el.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight + 12 : 12);
+      var y = el.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight + 8 : 8);
       window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'});
       if(history.replaceState) history.replaceState(null,'','#'+id);
     });
   });
 
-  /* ---- scroll progress + nav highlight ---- */
+  /* scroll progress + nav highlight */
   var bar = document.getElementById('progBar');
-  var secs = ['research','projects','experience','background'].map(function(id){
-    return {id:id, el:document.getElementById(id), link:document.querySelector('.nav-links a[href="#'+id+'"]')};
+  var secs = ['research','publications','experience','projects','background','skills','contact'].map(function(id){
+    return {el:document.getElementById(id), link:document.querySelector('.nav-links a[href="#'+id+'"]')};
   }).filter(function(s){return s.el;});
   function onScroll(){
     var h = document.documentElement.scrollHeight - window.innerHeight;
     if(bar) bar.style.width = (h>0 ? (window.pageYOffset/h*100) : 0) + '%';
     var cur = null, probe = window.pageYOffset + 160;
-    secs.forEach(function(s){ if(s.el.offsetTop <= probe) cur = s; });
+    secs.forEach(function(s){ if(s.el.getBoundingClientRect().top + window.pageYOffset <= probe) cur = s; });
+    if(h - window.pageYOffset < 4) cur = secs[secs.length-1];
     secs.forEach(function(s){ if(s.link) s.link.classList.toggle('here', s===cur); });
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---- reveal on scroll ---- */
+  /* reveal on scroll */
   var rv = document.querySelectorAll('.rv');
   if('IntersectionObserver' in window && !reduce){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.04});
     rv.forEach(function(el){ io.observe(el); });
   } else {
     rv.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* ---- interactive grasp rig ---- */
+  /* publication filters */
+  var fBtns = document.querySelectorAll('#pubFilters button');
+  var pubs = document.querySelectorAll('#pubList .pub');
+  fBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.dataset.f;
+      fBtns.forEach(function(x){ x.classList.toggle('on', x===b); });
+      pubs.forEach(function(p){ p.hidden = !(f==='all' || p.dataset.t===f); });
+    });
+  });
+
+  /* interactive grasp rig */
   var rig = document.getElementById('rig');
-  if(!rig) return;
-  var rF = document.getElementById('rF'), rS = document.getElementById('rS');
-  var cap = document.getElementById('rigCap'), playBtn = document.getElementById('playBtn');
-  var stepBtns = Array.prototype.slice.call(document.querySelectorAll('#steps button[data-step]'));
-  var layerBtns = Array.prototype.slice.call(document.querySelectorAll('.layer'));
-
-  var STATES = [
-    {id:'approach', hl:'0', F:'0.00 N', S:'0.00 mm', warn:false,
-     cap:'<b>Approach.</b> Fingers open, nothing in contact. No layer is doing any work yet.'},
-    {id:'contact', hl:'1', F:'0.80 N', S:'0.00 mm', warn:false,
-     cap:'<b>Contact.</b> The mechanical micro-switch fires the moment the finger reaches its limit, so the joint stops before it can strain the tendon.'},
-    {id:'hold', hl:'2', F:'2.40 N', S:'0.00 mm', warn:false,
-     cap:'<b>Hold.</b> Motor current alone estimates how hard the hand is squeezing — no load cell, no fingertip tactile array.'},
-    {id:'slip', hl:'3', F:'2.40 N', S:'1.82 mm', warn:true,
-     cap:'<b>Slip.</b> The object begins to move. A piezoelectric sensor picks up the vibration signature of incipient slip long before the object is lost.'},
-    {id:'regrip', hl:'2', F:'4.30 N', S:'0.04 mm', warn:false,
-     cap:'<b>Regrip.</b> Holding force rises only now, in response to detected slip, instead of over-gripping every object by default.'}
-  ];
-
-  var i = 2, timer = null, playing = false;
-
-  function apply(n){
-    i = n; var s = STATES[n];
-    rig.setAttribute('data-state', s.id);
-    rig.setAttribute('data-hl', s.hl);
-    rF.textContent = s.F; rS.textContent = s.S;
-    rS.classList.toggle('warn', s.warn);
-    cap.innerHTML = s.cap;
-    stepBtns.forEach(function(b){ b.classList.toggle('on', b.dataset.step === s.id); });
-    layerBtns.forEach(function(b){ b.classList.toggle('on', b.dataset.layer === s.hl); });
-  }
-
-  function stop(){ playing=false; clearInterval(timer); timer=null; playBtn.textContent='▶ Play cycle'; }
-  function start(){
-    playing=true; playBtn.textContent='❚❚ Pause';
-    timer = setInterval(function(){ apply((i+1) % STATES.length); }, 2100);
-  }
-
-  stepBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      stop();
-      apply(STATES.map(function(s){return s.id;}).indexOf(b.dataset.step));
+  if(rig){
+    var rP = document.getElementById('rP'), rF = document.getElementById('rF'), rS = document.getElementById('rS');
+    var cap = document.getElementById('rigCap'), playBtn = document.getElementById('playBtn');
+    var stepBtns = Array.prototype.slice.call(document.querySelectorAll('#steps button[data-step]'));
+    var layerBtns = Array.prototype.slice.call(document.querySelectorAll('.layer'));
+    var STATES = [
+      {id:'approach', name:'Approach', hl:'0', F:'none', S:'none', warn:false,
+       cap:'<b>Approach.</b> Fingers open, nothing in contact. No layer is doing any work yet.'},
+      {id:'contact', name:'Contact', hl:'1', F:'building', S:'none', warn:false,
+       cap:'<b>Contact.</b> A micro-switch registers the moment each finger touches the object — cheap, binary and immediate.'},
+      {id:'hold', name:'Hold', hl:'2', F:'steady', S:'none', warn:false,
+       cap:'<b>Hold.</b> Motor current alone estimates how hard the hand is squeezing — no load cell, no fingertip tactile array.'},
+      {id:'slip', name:'Slip', hl:'3', F:'steady', S:'detected', warn:true,
+       cap:'<b>Slip.</b> The object begins to move. A piezoelectric sensor picks up the vibration signature of incipient slip; the threshold was computed for this grasp, not hand-tuned.'},
+      {id:'regrip', name:'Regrip', hl:'2', F:'raised', S:'arrested', warn:false,
+       cap:'<b>Regrip.</b> A fast event-triggered reflex raises grip force only now, in response to detected slip, while a slower loop keeps regulating — instead of over-gripping every object by default.'}
+    ];
+    var i = 2, timer = null, playing = false;
+    function apply(n){
+      i = n; var s = STATES[n];
+      rig.setAttribute('data-state', s.id);
+      rig.setAttribute('data-hl', s.hl);
+      rP.textContent = s.name; rF.textContent = s.F; rS.textContent = s.S;
+      rS.classList.toggle('warn', s.warn);
+      cap.innerHTML = s.cap;
+      stepBtns.forEach(function(b){ b.classList.toggle('on', b.dataset.step === s.id); });
+      layerBtns.forEach(function(b){ b.classList.toggle('on', b.dataset.layer === s.hl); });
+    }
+    function stop(){ playing=false; clearInterval(timer); timer=null; playBtn.textContent='▶ Play cycle'; }
+    function start(){ playing=true; playBtn.textContent='❚❚ Pause'; timer = setInterval(function(){ apply((i+1) % STATES.length); }, 2100); }
+    stepBtns.forEach(function(b){
+      b.addEventListener('click', function(){ stop(); apply(STATES.map(function(s){return s.id;}).indexOf(b.dataset.step)); });
     });
-  });
-  playBtn.addEventListener('click', function(){ playing ? stop() : start(); });
-
-  layerBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      stop();
-      rig.setAttribute('data-hl', b.dataset.layer);
-      layerBtns.forEach(function(x){ x.classList.toggle('on', x===b); });
-    });
-  });
-
-  apply(2);
-
-  /* autoplay once the figure scrolls into view, then stop after one full loop */
-  if(!reduce && 'IntersectionObserver' in window){
-    var seen = false;
-    var fo = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting && !seen){
-          seen = true; apply(0); start();
-          setTimeout(function(){ if(playing) stop(); }, 2100 * STATES.length + 200);
-          fo.disconnect();
-        }
+    playBtn.addEventListener('click', function(){ playing ? stop() : start(); });
+    layerBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        stop(); rig.setAttribute('data-hl', b.dataset.layer);
+        layerBtns.forEach(function(x){ x.classList.toggle('on', x===b); });
       });
-    }, {threshold:0.35});
-    fo.observe(rig);
+    });
+    apply(2);
+    if(!reduce && 'IntersectionObserver' in window){
+      var seen = false;
+      var fo = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting && !seen){
+            seen = true; apply(0); start();
+            setTimeout(function(){ if(playing) stop(); }, 2100 * STATES.length + 200);
+            fo.disconnect();
+          }
+        });
+      }, {threshold:0.35});
+      fo.observe(rig);
+    }
+  }
+
+  /* escapement figure (illustrative shape only) */
+  var esc = document.getElementById('esc');
+  if(esc){
+    var X0=50, X1=500, Y0=256, Y1=30;
+    var Z0=0.50, Z1=0.62;            /* escapement zone, as fraction of travel */
+    function f(x){
+      var base = 0.18 + 0.30*x;
+      var bump = x < 0.60 ? 0.42*Math.exp(-Math.pow((x-0.60)/0.10,2))
+                          : 0.42*Math.exp(-Math.pow((x-0.60)/0.035,2));
+      var wall = x > 0.90 ? Math.pow((x-0.90)/0.10,2)*0.55 : 0;
+      return Math.min(1, base + bump + wall);
+    }
+    function px(x){ return X0 + x*(X1-X0); }
+    function py(v){ return Y0 - v*(Y0-Y1); }
+    var N=240, pts=[];
+    for(var k=0;k<=N;k++){ var x=k/N; pts.push([px(x),py(f(x))]); }
+    function pathTo(m){ return pts.slice(0,m+1).map(function(p,j){return (j?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' '); }
+    document.getElementById('escCurve').setAttribute('d', pathTo(N));
+    var g = document.getElementById('escGrid'), gs='';
+    for(var q=1;q<5;q++){ var yy=Y0-q*(Y0-Y1)/4; gs+='<line class="grid" x1="'+X0+'" y1="'+yy+'" x2="'+X1+'" y2="'+yy+'"/>'; }
+    g.innerHTML = gs;
+    var zone = document.getElementById('escZone');
+    zone.setAttribute('x', px(Z0)); zone.setAttribute('width', px(Z1)-px(Z0));
+    var zl = document.getElementById('escZoneLbl'); zl.setAttribute('x', (px(Z0)+px(Z1))/2);
+
+    var dot=document.getElementById('escDot'), trail=document.getElementById('escTrail'), pulse=document.getElementById('escPulse');
+    var range=document.getElementById('escRange'), key=document.getElementById('escKey');
+    var phase=document.getElementById('escPhase'), note=document.getElementById('escNote');
+    var lastPhase='';
+    var PH = {
+      free:['Free travel','Resistance grows smoothly as the key goes down.'],
+      esc:['Escapement — pulse fires','Displacement crosses the trigger: the passive mechanism fires a resistance pulse, scaled to how fast the finger is moving.'],
+      let:['Let-off','Resistance collapses just past the bump — the "click" a pianist feels.'],
+      bed:['Key bed','Travel ends; resistance climbs steeply as the key bottoms out.']
+    };
+    function upd(){
+      var x = range.value/1000, m = Math.round(x*N), p = pts[m];
+      dot.setAttribute('cx', p[0]); dot.setAttribute('cy', p[1]);
+      pulse.setAttribute('cx', p[0]); pulse.setAttribute('cy', p[1]);
+      trail.setAttribute('d', pathTo(m));
+      key.style.transform = 'translateY(' + (x*30).toFixed(1) + 'px)';
+      var ph = x < Z0 ? 'free' : x < 0.62 ? 'esc' : x < 0.88 ? 'let' : 'bed';
+      var hot = ph==='esc';
+      dot.classList.toggle('hot', hot); key.classList.toggle('hot', hot);
+      pulse.style.opacity = hot ? '.7' : '0';
+      pulse.setAttribute('r', hot ? (8 + 6*Math.abs(Math.sin(x*80))).toFixed(1) : 10);
+      if(ph!==lastPhase){ phase.textContent = PH[ph][0]; note.textContent = PH[ph][1]; lastPhase=ph; }
+    }
+    range.addEventListener('input', upd);
+    upd();
   }
 })();
 </script>
-
 </body>
 </html>
